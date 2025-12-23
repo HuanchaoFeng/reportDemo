@@ -1,3 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
 <mapper namespace="com.common.reportdemo.mapper.TrafficDailyReportMapper">
 
     <insert id="insert" useGeneratedKeys="true" keyProperty="id">
@@ -7,11 +12,11 @@
         (#{reportDate}, #{reportName}, #{reportLevel}, #{filePath}, #{status}, #{createTime})
     </insert>
 
-    <select id="selectByDate" resultType="TrafficDailyReport">
+    <select id="selectByDate" resultType="com.common.reportdemo.model.TrafficDailyReport">
         select * from traffic_daily_report where report_date = #{date}
     </select>
 
-    <select id="selectById" resultType="TrafficDailyReport">
+    <select id="selectById" resultType="com.common.reportdemo.model.TrafficDailyReport">
         select * from traffic_daily_report where id = #{id}
     </select>
 

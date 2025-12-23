@@ -1,5 +1,6 @@
 package com.common.reportdemo.service;
 
+import com.common.reportdemo.config.ReportProperties;
 import com.common.reportdemo.mapper.TrafficDailyReportMapper;
 import com.common.reportdemo.mapper.TrafficDataMapper;
 import com.common.reportdemo.model.TrafficCongestion;
@@ -15,6 +16,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.io.FileOutputStream;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
@@ -26,6 +29,7 @@ public class TrafficDailyReportService {
 
     private final TrafficDataMapper dataMapper;
     private final TrafficDailyReportMapper reportMapper;
+    private final ReportProperties reportProperties;
 
     @Transactional
     public void generateDailyReport(LocalDate date) {
@@ -58,15 +62,22 @@ public class TrafficDailyReportService {
         reportMapper.insert(report);
     }
 
+    /**
+     *  这里只做了一个数据写入
+     */
     private String exportExcel(LocalDate date,
                                List<TrafficCongestion> congestion,
                                List<TrafficEvent> events,
                                List<TrafficDevice> devices) {
 
-        String path = "/data/report/daily-" + date + ".xlsx";
+        Path baseDir = Paths.get(reportProperties.getBasePath());
+        if (!baseDir.toFile().exists()) {
+            baseDir.toFile().mkdirs();
+        }
+        Path filePath = baseDir.resolve("daily-" + date + ".xlsx");
 
         try (Workbook wb = new XSSFWorkbook();
-             FileOutputStream fos = new FileOutputStream(path)) {
+             FileOutputStream fos = new FileOutputStream(filePath.toFile())) {
 
             Sheet sheet = wb.createSheet("日报");
             int row = 0;
@@ -84,7 +95,7 @@ public class TrafficDailyReportService {
             }
 
             wb.write(fos);
-            return path;
+            return filePath.toString();
 
         } catch (Exception e) {
             throw new RuntimeException(e);

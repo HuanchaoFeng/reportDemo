@@ -1,18 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
 <mapper namespace="com.common.reportdemo.mapper.TrafficDataMapper">
 
-    <select id="selectTop10Congestion" resultType="TrafficCongestion">
-        select road_name, congestion_index
+    <select id="selectTop10Congestion" resultType="com.common.reportdemo.model.TrafficCongestion">
+        select
+        road_name        as roadName,
+        congestion_index as congestionIndex,
+        stat_date        as statDate
         from traffic_congestion
         where stat_date = #{date}
         order by congestion_index desc
         limit 10
     </select>
 
-    <select id="selectEvents" resultType="TrafficEvent">
+    <select id="selectEvents" resultType="com.common.reportdemo.model.TrafficEvent">
         select * from traffic_event where stat_date = #{date}
     </select>
 
-    <select id="selectAllDevices" resultType="TrafficDevice">
+    <select id="selectAllDevices" resultType="com.common.reportdemo.model.TrafficDevice">
         select * from traffic_device
     </select>
 
