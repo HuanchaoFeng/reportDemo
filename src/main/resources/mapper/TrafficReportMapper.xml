@@ -1,0 +1,19 @@
+<mapper namespace="com.common.reportdemo.mapper.TrafficDailyReportMapper">
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        insert into traffic_daily_report
+        (report_date, report_name, report_level, file_path, status, create_time)
+        values
+        (#{reportDate}, #{reportName}, #{reportLevel}, #{filePath}, #{status}, #{createTime})
+    </insert>
+
+    <select id="selectByDate" resultType="TrafficDailyReport">
+        select * from traffic_daily_report where report_date = #{date}
+    </select>
+
+    <select id="selectById" resultType="TrafficDailyReport">
+        select * from traffic_daily_report where id = #{id}
+    </select>
+
+
+</mapper>

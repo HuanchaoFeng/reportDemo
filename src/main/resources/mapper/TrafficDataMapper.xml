@@ -1,0 +1,24 @@
+<mapper namespace="com.common.reportdemo.mapper.TrafficDataMapper">
+
+    <select id="selectTop10Congestion" resultType="TrafficCongestion">
+        select road_name, congestion_index
+        from traffic_congestion
+        where stat_date = #{date}
+        order by congestion_index desc
+        limit 10
+    </select>
+
+    <select id="selectEvents" resultType="TrafficEvent">
+        select * from traffic_event where stat_date = #{date}
+    </select>
+
+    <select id="selectAllDevices" resultType="TrafficDevice">
+        select * from traffic_device
+    </select>
+
+
+
+
+
+
+</mapper>
